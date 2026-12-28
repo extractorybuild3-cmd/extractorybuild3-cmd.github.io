@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | YBuild3 Invest</title>
+<meta name="description" content="How YBuild3 Invest reads Gmail alerts, stores and uses property data, and handles external requests, backups and deletion.">
+<style>body{margin:auto;max-width:720px;padding:5vw;color:#183144;background:#f8f9f6;font:17px/1.6 system-ui}header{font-weight:700;border-top:5px solid #087362;padding-top:20px}nav{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px;margin:16px 0 48px}a{color:#086858;text-underline-offset:5px}[aria-current]{color:#183144;font-weight:bold}h1{font:normal clamp(36px,6vw,56px)/1.1 Georgia}h2{font-size:21px;margin:30px 0 0}p{margin:10px 0}footer{margin-top:40px;border-top:1px solid #bdccc9;padding:20px 0;font-size:15px;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header>YBuild3 Invest</header>
+<nav><a href="index.html">Overview</a><a href="privacy.html" aria-current="page">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+<main>
+<h1>Privacy Policy</h1>
+<p>This policy covers YBuild3 Invest, a private desktop application used by the authorized YBuild3 operator to monitor real estate alerts. This website does not connect to the operator’s mailbox or receive OAuth credentials.</p>
+<h2>What Gmail access allows</h2>
+<p>The desktop app requests only <code>gmail.readonly</code>. This permission allows it to read messages and settings across the authorized mailbox. The app checks the account address and uses sender and subject filters to find property alerts. A separate pilot mode can select messages by label. These filters limit what the app looks for, but Google grants the permission for the whole mailbox.</p>
+<p>The app reads message identifiers and delivery times and can retrieve a complete matching email, including headers, text, HTML, embedded images and any attachments included in the message. A filter can also match an unrelated message. The app cannot use this permission to send, edit, move, mark as read or delete mail.</p>
+<h2>How the app uses the information</h2>
+<p>The app uses message identifiers, content hashes and processing records to avoid duplicate imports and resume checks. It extracts property addresses, listing identifiers, prices, status, property features, relevant description details, dates, links and photo references. It uses these records to track changes, check property information and prepare estimates and reports for the operator.</p>
+<h2>Local storage and retention</h2>
+<p>The app stores source messages and extracted records in a local SQLite database. Under the current configuration, a raw message becomes eligible for removal 24 hours after import. The next cleanup clears the raw content in the working database. Imports, screening, reprocessing, splitting a listing and some spreadsheet exports can trigger cleanup, even without a new Gmail check. If none runs, the content can remain longer.</p>
+<p>Cleanup leaves identifiers, timestamps, hashes, processing history and extracted records in place. The app also keeps local lookup results, image files, operational logs and reports. A saved image can outlast the email from which it came. Spreadsheets, HTML reports, PDFs, images and data feeds can contain property information. Internal reports may include links to the source message or images. These records and files have no automatic deletion deadline.</p>
+<h2>External requests</h2>
+<p>Google handles sign-in, token renewal and Gmail requests. For property checks, the app may send an address, parcel number, coordinates or a search area to the U.S. Census Bureau, Los Angeles County, regional and municipal mapping and planning services or their ArcGIS providers. These requests help locate parcels and check zoning, hazards, permits and nearby sales.</p>
+<p>Opening a map or selecting Street View can send a property location and viewing direction to Google Maps. Opening a listing or loading a remote photo can send the requested URL and the device’s IP address to a listing site or image provider, such as Realtor.com, Zillow or Redfin. A URL may identify a listing or image. The app can request permitted images during processing. The browser can load remote images automatically as a report comes into view.</p>
+<h2>Exports and backups</h2>
+<p>The standard reporting commands skip public exports when the database contains Gmail message records or a Gmail checkpoint. This safeguard does not remove earlier files or prevent manual copying. The operator must keep Gmail data and information derived from it private and restrict any transfer to uses permitted by Google.</p>
+<p>Local database copies may contain raw messages that later expire. If the separate YBuild3 Cloud Backup tool is used, Restic encrypts selected project files, including the database and reports, before rclone transfers them to Google Drive under a separate authorization. Invest does not request Drive access. Backup history has no automatic expiry. Removing a working copy does not remove earlier snapshots.</p>
+<h2>Credentials and security</h2>
+<p>Sign-in takes place with Google in the browser. The desktop app keeps OAuth credentials and tokens in local files with restricted access. Before interactive sign-in, it asks the operator to confirm the described processing and transfers. Declining cancels that sign-in without revoking any earlier grant. A refresh token allows background checks while access remains valid. The project backup selection excludes the Gmail credentials folder. The operator must protect the device, local database, exports and any separate credential copies. The app relies on device security and does not itself encrypt the working SQLite database or token files.</p>
+<h2>Stopping access and requesting deletion</h2>
+<p>Stop scheduled checks and remove YBuild3 Invest under <a href="https://myaccount.google.com/connections">Google Account connections</a>. Revocation stops future authorized access. It leaves previously saved files and the original messages in Gmail in place.</p>
+<p>For deletion, contact the operator at the address below. Include the account and the records or date range concerned. Do not send passwords, tokens or email contents. Removal requires manual review of local credentials, database records, images, exports and backup copies. There is no single control that erases all copies. Stopping Gmail access does not stop separate backup jobs. The operator must address retained snapshots separately and check restored data before reuse.</p>
+<h2>Google API data and Limited Use</h2>
+<p>YBuild3 Invest’s use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace API policy</a> also applies.</p>
+<p>These limits cover raw and derived information. Use is limited to the operator’s alert monitoring and reporting features. Transfers for these features require the user’s consent. Other people may access the data only as permitted by Google, such as with documented consent for specific information or when necessary for security or legal compliance. The app does not sell this data or use it for advertising, lending, credit decisions or training AI models.</p>
+</main>
+<footer>Support and privacy inquiries · <a href="mailto:extractor.ybuild3@gmail.com">extractor.ybuild3@gmail.com</a></footer>
+</body>
+</html>
